@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
+import androidx.core.net.toUri
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
@@ -18,7 +19,7 @@ class ProfileViewModel @Inject constructor(
 	val username: StateFlow<String> = _username.asStateFlow()
 
 	private val _avatarUri = MutableStateFlow(
-		gamePreferences.getAvatarPath()?.let { Uri.parse(it) }
+		gamePreferences.getAvatarPath()?.toUri()
 	)
 	val avatarUri: StateFlow<Uri?> = _avatarUri.asStateFlow()
 

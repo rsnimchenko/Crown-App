@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
+import androidx.core.content.edit
 
 @Singleton
 class GamePreferences @Inject constructor(
@@ -39,20 +40,20 @@ class GamePreferences @Inject constructor(
 	fun getCurrency(): Int = prefs.getInt(KEY_CURRENCY, 0)
 
 	fun saveCurrency(value: Int) {
-		prefs.edit().putInt(KEY_CURRENCY, value).apply()
+		prefs.edit { putInt(KEY_CURRENCY, value) }
 	}
 
 	fun getBestScore(): Int = prefs.getInt(KEY_BEST_SCORE, 0)
 
 	fun saveBestScore(value: Int) {
-		prefs.edit().putInt(KEY_BEST_SCORE, value).apply()
+		prefs.edit { putInt(KEY_BEST_SCORE, value) }
 	}
 
 	fun getLevelScore(level: Int): Int =
 		prefs.getInt("$KEY_LEVEL_SCORE_PREFIX$level", 0)
 
 	fun saveLevelScore(level: Int, score: Int) {
-		prefs.edit().putInt("$KEY_LEVEL_SCORE_PREFIX$level", score).apply()
+		prefs.edit { putInt("$KEY_LEVEL_SCORE_PREFIX$level", score) }
 	}
 
 	fun isLevelUnlocked(level: Int): Boolean {
@@ -73,19 +74,19 @@ class GamePreferences @Inject constructor(
 	fun isMusicEnabled(): Boolean = prefs.getBoolean(KEY_MUSIC_ENABLED, true)
 
 	fun setMusicEnabled(enabled: Boolean) {
-		prefs.edit().putBoolean(KEY_MUSIC_ENABLED, enabled).apply()
+		prefs.edit { putBoolean(KEY_MUSIC_ENABLED, enabled) }
 	}
 
 	fun isSoundEnabled(): Boolean = prefs.getBoolean(KEY_SOUND_ENABLED, true)
 
 	fun setSoundEnabled(enabled: Boolean) {
-		prefs.edit().putBoolean(KEY_SOUND_ENABLED, enabled).apply()
+		prefs.edit { putBoolean(KEY_SOUND_ENABLED, enabled) }
 	}
 
 	fun getSelectedBackground(): Int = prefs.getInt(KEY_SELECTED_BG, 1)
 
 	fun setSelectedBackground(id: Int) {
-		prefs.edit().putInt(KEY_SELECTED_BG, id).apply()
+		prefs.edit { putInt(KEY_SELECTED_BG, id) }
 		_selectedBackgroundFlow.value = id
 	}
 
@@ -97,36 +98,36 @@ class GamePreferences @Inject constructor(
 	fun unlockBackground(id: Int) {
 		val current = getUnlockedBackgrounds().toMutableSet()
 		current.add(id)
-		prefs.edit().putStringSet(KEY_UNLOCKED_BGS, current.map { it.toString() }.toSet()).apply()
+		prefs.edit { putStringSet(KEY_UNLOCKED_BGS, current.map { it.toString() }.toSet()) }
 	}
 
 	fun getUsername(): String = prefs.getString(KEY_USERNAME, "NAME") ?: "NAME"
 
 	fun setUsername(name: String) {
-		prefs.edit().putString(KEY_USERNAME, name).apply()
+		prefs.edit { putString(KEY_USERNAME, name) }
 	}
 
 	fun getAvatarPath(): String? = prefs.getString(KEY_AVATAR_PATH, null)
 
 	fun setAvatarPath(path: String?) {
-		prefs.edit().putString(KEY_AVATAR_PATH, path).apply()
+		prefs.edit { putString(KEY_AVATAR_PATH, path) }
 	}
 
 	fun deleteProgress() {
-		prefs.edit()
-			.putInt(KEY_CURRENCY, 0)
-			.putInt(KEY_BEST_SCORE, 0)
-			.putStringSet(KEY_UNLOCKED_BGS, setOf("1"))
-			.putInt(KEY_SELECTED_BG, 1)
-			.putString(KEY_USERNAME, "NAME")
-			.putString(KEY_AVATAR_PATH, null)
-			.apply()
-		// Reset level scores
-		val editor = prefs.edit()
-		for (level in 1..TOTAL_LEVELS) {
-			editor.putInt("$KEY_LEVEL_SCORE_PREFIX$level", 0)
+		prefs.edit {
+			putInt(KEY_CURRENCY, 0)
+				.putInt(KEY_BEST_SCORE, 0)
+				.putStringSet(KEY_UNLOCKED_BGS, setOf("1"))
+				.putInt(KEY_SELECTED_BG, 1)
+				.putString(KEY_USERNAME, "NAME")
+				.putString(KEY_AVATAR_PATH, null)
 		}
-		editor.apply()
+		// Reset level scores
+		prefs.edit {
+			for (level in 1..TOTAL_LEVELS) {
+				putInt("$KEY_LEVEL_SCORE_PREFIX$level", 0)
+			}
+		}
 		_selectedBackgroundFlow.value = 1
 	}
 }

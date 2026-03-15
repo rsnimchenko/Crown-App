@@ -11,7 +11,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-	private val gamePreferences: GamePreferences,
+	gamePreferences: GamePreferences,
 	private val audioManager: GameAudioManager
 ) : ViewModel() {
 

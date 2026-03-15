@@ -50,17 +50,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.f2.crownapp.R
 import com.f2.crownapp.ui.components.OutlinedText
 import com.f2.crownapp.ui.theme.ChangaOne
-import com.f2.crownapp.ui.theme.CrownAppComposeTheme
 import com.f2.crownapp.ui.theme.LocalBackgroundTheme
-import com.f2.crownapp.ui.theme.StrokeBlack
 import com.f2.crownapp.ui.theme.StrokeWhite
 import com.f2.crownapp.ui.theme.TextBlack
-import com.f2.crownapp.ui.theme.TextWhite
 
 @Composable
 fun ProfileScreen(

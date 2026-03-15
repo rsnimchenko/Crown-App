@@ -3,7 +3,6 @@
 package com.f2.crownapp.ui.menu
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -16,9 +15,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsIgnoringVisibility
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -33,10 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.f2.crownapp.R
 import com.f2.crownapp.ui.components.OutlinedText
 import com.f2.crownapp.ui.theme.LocalBackgroundTheme
@@ -106,10 +102,10 @@ fun MenuScreen(
 				)
 				.padding(end = 8.dp, top = 12.dp)
 				.clickable(
-				interactionSource = remember { MutableInteractionSource() },
-				indication = null,
-				onClick = onProfileClick
-			),
+					interactionSource = remember { MutableInteractionSource() },
+					indication = null,
+					onClick = onProfileClick
+				),
 			contentScale = ContentScale.FillBounds
 		)
 
